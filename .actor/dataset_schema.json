@@ -1,55 +1,6 @@
 {
   "actorSpecification": 1,
-  "fields": {
-    "record_id": {
-      "type": "string",
-      "description": "Unique OpenFDA regulatory record identifier."
-    },
-    "source": {
-      "type": "string",
-      "description": "OpenFDA source identifier (device_recall, device_510k, drug_enforcement)."
-    },
-    "record_type": {
-      "type": "string",
-      "description": "Normalized signal type (device_recall, device_510k_clearance, drug_recall_enforcement)."
-    },
-    "firm_name": {
-      "type": "string",
-      "description": "Recalling firm or 510(k) applicant organization name."
-    },
-    "title": {
-      "type": "string",
-      "description": "Concise device name or product description headline."
-    },
-    "recall_class": {
-      "type": ["string", "null"],
-      "description": "FDA recall classification (Class I, Class II, Class III) or inferred severity tier."
-    },
-    "regulatory_status": {
-      "type": "string",
-      "description": "Current recall lifecycle status or 510(k) decision description."
-    },
-    "notice_date": {
-      "type": ["string", "null"],
-      "description": "Notification, posting, report, or 510(k) decision date (ISO-8601)."
-    },
-    "regulatory_urgency_score": {
-      "type": "number",
-      "description": "0-100 regulatory urgency and surveillance score."
-    },
-    "relevance_match_score": {
-      "type": "number",
-      "description": "0-100 query, firm, and product relevance score."
-    },
-    "priority_score": {
-      "type": "number",
-      "description": "Combined 0-100 priority ranking score."
-    },
-    "urgency_tier": {
-      "type": "string",
-      "description": "Urgency bucket: critical, high, medium, or low."
-    }
-  },
+  "fields": {},
   "views": {
     "overview": {
       "title": "FDA Regulatory Signals",
