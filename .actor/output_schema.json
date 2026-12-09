@@ -1,0 +1,22 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "OpenFDA Regulatory Radar Output",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "title": "Run Summary (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    },
+    "brief": {
+      "type": "string",
+      "title": "FDA Regulatory Intelligence Brief (Markdown)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/FDA_REGULATORY_BRIEF.md"
+    },
+    "signals": {
+      "type": "string",
+      "title": "Scored Regulatory Signals Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

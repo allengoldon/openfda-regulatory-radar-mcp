@@ -1,0 +1,169 @@
+{
+  "title": "OpenFDA Regulatory Radar Input",
+  "description": "Query official US FDA openFDA JSON APIs (device/recall.json, device/510k.json, drug/enforcement.json) by recall class, manufacturer/applicant firm, product description, K-number, product code, and recent notification window.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Primary Search Query",
+      "type": "string",
+      "description": "Optional free-text search term across device names, product descriptions, reasons for recall, and firms (for example: infusion pump, ventilator, pacemaker, semaglutide).",
+      "editor": "textfield",
+      "default": "",
+      "prefill": "infusion pump"
+    },
+    "keywords": {
+      "title": "Additional Keywords (OR-Matched)",
+      "type": "array",
+      "description": "Optional list of additional product, clinical, or regulatory keywords to match across records.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "firm": {
+      "title": "Manufacturer / Applicant / Recalling Firm",
+      "type": "string",
+      "description": "Filter by recalling firm or 510(k) applicant name (for example: Medtronic, Abbott, Baxter, Stryker, Pfizer).",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "firms": {
+      "title": "Additional Firms",
+      "type": "array",
+      "description": "Optional list of multiple manufacturer or applicant firm names to match.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "productDescription": {
+      "title": "Product / Device Description Filter",
+      "type": "string",
+      "description": "Optional filter targeting product description or 510(k) device name (for example: catheter, insulin, diagnostic, sterile).",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "productCodes": {
+      "title": "FDA Product Codes",
+      "type": "array",
+      "description": "Optional 3-letter FDA product codes (for example: BTM, FRN, OLO, LCO).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "kNumbers": {
+      "title": "Specific 510(k) K-Numbers",
+      "type": "array",
+      "description": "Optional list of exact FDA 510(k) K-numbers to inspect or cross-reference (for example: K243861).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "sources": {
+      "title": "OpenFDA Endpoints",
+      "type": "array",
+      "description": "Official OpenFDA endpoints to query. Supported values: device_recall, device_510k, drug_enforcement.",
+      "editor": "stringList",
+      "default": [
+        "device_recall",
+        "device_510k",
+        "drug_enforcement"
+      ],
+      "prefill": [
+        "device_recall",
+        "device_510k",
+        "drug_enforcement"
+      ]
+    },
+    "recallClasses": {
+      "title": "Recall Classes (Class I / II / III)",
+      "type": "array",
+      "description": "Filter recall/enforcement records by FDA severity class: 'Class I', 'Class II', 'Class III'. Leave empty to include all classes.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "Class I",
+        "Class II"
+      ]
+    },
+    "recallStatuses": {
+      "title": "Recall Lifecycle Statuses",
+      "type": "array",
+      "description": "Optional recall status filter (for example: Ongoing, Open, Classified, Terminated, Completed). Leave empty to include all statuses.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "lookbackDays": {
+      "title": "Recent Notification Window (Days)",
+      "type": "integer",
+      "description": "Filter records notified/decided within the last N days (event_date_posted, decision_date, report_date). Set to 0 to query all historical dates.",
+      "editor": "number",
+      "default": 90,
+      "prefill": 90,
+      "minimum": 0,
+      "maximum": 3650
+    },
+    "crosslink510k": {
+      "title": "Cross-Link Recalled K-Numbers to 510(k)",
+      "type": "boolean",
+      "description": "When enabled, automatically cross-checks K-numbers referenced by device recalls against OpenFDA device/510k.json.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "max510kCrosslinks": {
+      "title": "Max 510(k) Cross-Link Lookups",
+      "type": "integer",
+      "description": "Maximum number of K-number cross-link queries against device/510k.json (0-20).",
+      "editor": "number",
+      "default": 5,
+      "minimum": 0,
+      "maximum": 20
+    },
+    "maxPagesPerSource": {
+      "title": "Max API Pages Per Endpoint",
+      "type": "integer",
+      "description": "Upper limit on paginated API requests per OpenFDA endpoint (1-5).",
+      "editor": "number",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 5
+    },
+    "pageSize": {
+      "title": "Records Per API Page",
+      "type": "integer",
+      "description": "Number of OpenFDA records requested per API page (5-100).",
+      "editor": "number",
+      "default": 25,
+      "minimum": 5,
+      "maximum": 100
+    },
+    "maxOutputItems": {
+      "title": "Max Output Regulatory Signals",
+      "type": "integer",
+      "description": "Maximum number of prioritized, scored regulatory records emitted to the dataset (1-200).",
+      "editor": "number",
+      "default": 30,
+      "prefill": 30,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "openfdaApiKey": {
+      "title": "Optional OpenFDA API Key",
+      "type": "string",
+      "description": "Optional OpenFDA API key for higher request rate limits. Not required for normal usage.",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "maxBudgetCents": {
+      "title": "Optional Budget Cap (USD Cents)",
+      "type": "integer",
+      "description": "Optional soft budget cap in US cents (for example: 25 means $0.25). Leave at 0 to inherit Apify platform spending limits.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "required": []
+}

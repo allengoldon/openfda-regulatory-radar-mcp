@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "openfda-regulatory-radar-mcp",
+  "title": "OpenFDA Medical Device Recall, 510(k) & Drug Enforcement Radar MCP",
+  "description": "Extract Zero-PII medical device recalls (api.fda.gov/device/recall.json), 510(k) clearances (api.fda.gov/device/510k.json), and drug enforcement actions (api.fda.gov/drug/enforcement.json) with Class I/II/III severity filtering, 0-100 regulatory urgency scoring, FDA_REGULATORY_BRIEF.md generation, and JSON-RPC 2.0 MCP Server support.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

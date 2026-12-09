@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "currency": "USD",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": [
+    {
+      "eventName": "apify-actor-start",
+      "title": "Actor Run Start",
+      "description": "Charged once when an OpenFDA Regulatory Radar run initializes.",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "openfda-api-query",
+      "title": "OpenFDA API Page Query",
+      "description": "Charged per official api.fda.gov endpoint page request (device/recall, device/510k, drug/enforcement).",
+      "priceUsd": 0.01,
+      "priceMicroUsd": 10000
+    },
+    {
+      "eventName": "regulatory-510k-crosslink",
+      "title": "510(k) K-Number Cross-Link",
+      "description": "Charged per recalled device K-number cross-referenced against api.fda.gov/device/510k.json.",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "regulatory-signal-emitted",
+      "title": "Scored Regulatory Signal Emitted",
+      "description": "Charged per deduplicated, Zero-PII scrubbed, and 0-100 urgency-scored regulatory record emitted.",
+      "priceUsd": 0.003,
+      "priceMicroUsd": 3000
+    }
+  ]
+}
