@@ -2,7 +2,44 @@
 
 Monitor live US FDA medical device recalls, 510(k) premarket clearance decisions, and pharmaceutical recall enforcement reports via the official **openFDA JSON APIs** (`api.fda.gov/device/recall.json`, `api.fda.gov/device/510k.json`, and `api.fda.gov/drug/enforcement.json`) from a single Apify Actor, `uvx`-installable CLI, or **Model Context Protocol (MCP)** stdio server.
 
+> **Run 24×7 Hosted or Upgrade Your Workflow:**
+> - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/openfda-regulatory-radar-mcp`)](https://apify.com/devpulse_labs/openfda-regulatory-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/openfda-regulatory-radar-mcp) · [GitHub Source](https://github.com/allengoldon/openfda-regulatory-radar-mcp)
+> - **Ship Production QA/RA & Regulatory Compliance MCP Servers Faster?** → [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit)
+> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
+> - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
+
 Built for medical device Quality Assurance / Regulatory Affairs (QA/RA) teams, pharmaceutical compliance leads, MedTech competitive intelligence analysts, and AI regulatory agents that require structured Class I/II/III recall triage, 510(k) K-number cross-linking, `0–100` regulatory urgency scoring, and Zero-PII `FDA_REGULATORY_BRIEF.md` executive reports without web scraping or mandatory API keys.
+
+---
+
+## Live Sample Output (Real Engine JSON + `FDA_REGULATORY_BRIEF.md`)
+
+Running `openfda-regulatory-radar-mcp` triages Class I/II/III device & drug recalls, links predicate 510(k) K-numbers, and computes `0–100` regulatory urgency scores:
+
+```json
+{
+  "record_id": "Z-0412-2026",
+  "source": "device_recall",
+  "record_type": "device_recall",
+  "firm_name": "Baxter Healthcare Corporation",
+  "title": "Large Volume Infusion Pump Firmware Safety Recall",
+  "recall_class": "Class I",
+  "regulatory_status": "Ongoing",
+  "notice_date": "2026-12-03",
+  "product_code": "FRN",
+  "k_numbers": ["K231405"],
+  "recall_cross_risk_flag": true,
+  "regulatory_urgency_score": 96.0,
+  "urgency_tier": "critical",
+  "official_url": "https://api.fda.gov/device/recall.json?search=res_event_number:94112"
+}
+```
+
+Sample `FDA_REGULATORY_BRIEF.md` Triage Summary:
+
+| Record ID | Type | Urgency Tier | Score | Recall Class | Firm | Product Code | K-Numbers | Notice Date |
+| --- | --- | --- | ---: | --- | --- | --- | --- | --- |
+| `Z-0412-2026` | `device_recall` | `critical` | 96.0 | Class I | Baxter Healthcare Corporation | `FRN` | `K231405` | 2026-12-03 |
 
 ---
 
@@ -118,13 +155,6 @@ Example run (3 endpoint queries + 2 510(k) cross-links + 20 signals emitted): `$
 
 ---
 
-## DevPulse Labs Ecosystem & Production Starter Kit
-
-- **Hosted Apify Actors & Compliance Radars:** Explore the full **DevPulse Labs** catalog on Apify Store at [https://apify.com/devpulse_labs](https://apify.com/devpulse_labs).
-- **Build & Monetize Hardened MCP Servers Faster:** Grab the [**MCP Production Starter Kit ($29/$49)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — production-ready Python & TypeScript MCP server templates (`stdio` + Streamable HTTP) with SSRF DNS/redirect defense, Zero-PII scrubbing, rate limiting, and micro-USD PPE budget circuit breakers.
-
----
-
 ## Testing
 
 ```bash
@@ -133,12 +163,9 @@ python3 -B -m unittest discover -s tests -p "test_*.py" -v
 
 ---
 
-## Hosted Cloud MCP & Companion DevPulse Labs Tools
+## Upgrade to Production Automation, White-Label Packs & 24×7 Hosted MCP
 
-- **Run Hosted on Apify Store:** [Apify Actor (`devpulse_labs/openfda-regulatory-radar-mcp`)](https://apify.com/devpulse_labs/openfda-regulatory-radar-mcp) — Pay-Per-Event pricing with a free tier.
-- **One-Click Hosted MCP Endpoint:** [`https://mcp.apify.com/?actors=devpulse_labs/openfda-regulatory-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/openfda-regulatory-radar-mcp) *(connect Claude Desktop, Cursor, or Windsurf using your Apify API token via `@apify/actors-mcp-server`).*
-- **Build Your Own Hardened MCP Servers:** [**MCP Server & AI Agent Guardrail Production Starter Kit (`$29` Starter / `$49` Pro)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript ESM `stdio` + Streamable HTTP templates with SSRF DNS-pinning, token-bucket rate limiting, prompt-injection quarantine, and micro-USD budget circuit breakers.
-- **Clip Web Tables & Technical Docs Offline:** [**Web Table & Docs Clipper Pro (`$19` Personal / `$49` Team)**](https://havsoul.gumroad.com/l/web-table-docs-clipper-pro) — 100% client-side Chrome extension (`connect-src 'none'`) exporting HTML tables (`colspan`/`rowspan`) & docs to GFM Markdown, deduplicated JSON, and Excel-safe UTF-8 CSV.
-- **Audit Websites for AI Search (GEO/SEO):** [**AI Search GEO/SEO Agency Delivery Kit (`$29` Solo / `$59` Agency)**](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit) + free browser [**DevPulse GEO Tools (`llms.txt`, 14 AI Bots `robots.txt` & JSON-LD)**](https://allengoldon.github.io/llms-txt-geo-tools/).
-- **Save 60%+ With the Flagship Bundle:** [**DevPulse All-Access Bundle (`$99` Solo / `$149` Agency Unlimited)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) **(`LIVE!`)** — flagship B2B engineering kits + Unified Audit Runner + All-18 Live Apify MCP Enterprise Bridge.
-- **Full Ecosystem Hub:** Explore all 24 MCP servers (18 live on Apify), 13 live Gumroad packs, 16 zero-upload browser suites, 2 live Chrome Web Store extensions, and 1 GitHub Action at [github.com/allengoldon](https://github.com/allengoldon).
+- **Vertical Toolkit:** [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript MCP server templates (`stdio` + Streamable HTTP) with SSRF allowlisting, Zero-PII scrubbing, and PPE budget circuit breakers.
+- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock the [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
+- **Automated GitHub CI/CD PR Blocking Gate:** Enforce OpenAPI diffs, security headers, `llms.txt`, and SSRF checks on every PR with [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate).
+- **24×7 Hosted Cloud MCP & Apify Store:** Run zero-config scheduled jobs on [Apify Store (`devpulse_labs/openfda-regulatory-radar-mcp`)](https://apify.com/devpulse_labs/openfda-regulatory-radar-mcp) or wire Claude Desktop, Cursor, and Windsurf directly to [`https://mcp.apify.com/?actors=devpulse_labs/openfda-regulatory-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/openfda-regulatory-radar-mcp) · [GitHub Source](https://github.com/allengoldon/openfda-regulatory-radar-mcp).

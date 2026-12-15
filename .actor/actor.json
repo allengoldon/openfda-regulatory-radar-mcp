@@ -13,5 +13,14 @@
   "storages": {
     "dataset": "./dataset_schema.json"
   },
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "seoTitle": "OpenFDA Medical Device Recall & 510(k) Radar MCP",
+  "seoDescription": "Zero-config FDA regulatory MCP querying official openFDA device recalls, 510(k) clearances, and drug enforcement APIs with urgency scoring. No API keys.",
+  "categories": [
+    "MCP_SERVER",
+    "BUSINESS",
+    "AUTOMATION",
+    "AI"
+  ],
+  "readme": "../README.md"
 }
