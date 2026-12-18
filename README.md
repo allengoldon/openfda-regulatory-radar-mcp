@@ -4,7 +4,7 @@ Monitor live US FDA medical device recalls, 510(k) premarket clearance decisions
 
 > **Run 24×7 Hosted or Upgrade Your Workflow:**
 > - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/openfda-regulatory-radar-mcp`)](https://apify.com/devpulse_labs/openfda-regulatory-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/openfda-regulatory-radar-mcp) · [GitHub Source](https://github.com/allengoldon/openfda-regulatory-radar-mcp)
-> - **Ship Production QA/RA & Regulatory Compliance MCP Servers Faster?** → [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit)
+> - **Ship Production QA/RA & Regulatory Compliance MCP Servers Faster?** → [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) · [**Live White-Label RegTech Brief Preview (`Cmd/Ctrl+P` → PDF)**](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html)
 > - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
 > - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
 
