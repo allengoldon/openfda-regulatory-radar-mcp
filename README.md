@@ -1,14 +1,12 @@
 # OpenFDA Medical Device Recall, 510(k) & Drug Enforcement Radar MCP
 
-Monitor live US FDA medical device recalls, 510(k) premarket clearance decisions, and pharmaceutical recall enforcement reports via the official **openFDA JSON APIs** (`api.fda.gov/device/recall.json`, `api.fda.gov/device/510k.json`, and `api.fda.gov/drug/enforcement.json`) from a single Apify Actor, `uvx`-installable CLI, or **Model Context Protocol (MCP)** stdio server.
+**Monitor live US FDA medical device recalls, 510(k) premarket clearances, and Class I/II/III drug enforcement reports via official openFDA JSON APIs with automatic K-number cross-linking and `0–100` regulatory urgency scoring — zero scraping, zero required API keys.**
 
-> **Run 24×7 Hosted or Upgrade Your Workflow:**
-> - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/openfda-regulatory-radar-mcp`)](https://apify.com/devpulse_labs/openfda-regulatory-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/openfda-regulatory-radar-mcp) · [GitHub Source](https://github.com/allengoldon/openfda-regulatory-radar-mcp)
-> - **Ship Production QA/RA & Regulatory Compliance MCP Servers Faster?** → [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) · [**Live White-Label RegTech Brief Preview (`Cmd/Ctrl+P` → PDF)**](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html)
-> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
-> - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
+| ☁️ Try Hosted Cloud MCP (24×7) | ⚡ Run Zero-Install via `uvx` | 📄 White-Label Preview & Starter Kit |
+| --- | --- | --- |
+| [**Launch on Apify Cloud MCP →**](https://mcp.apify.com/?actors=devpulse_labs/openfda-regulatory-radar-mcp)<br>[Apify Store (`devpulse_labs`)](https://apify.com/devpulse_labs/openfda-regulatory-radar-mcp) | [**Copy `.vscode/mcp.json` & `uvx` →**](#quick-start-zero-install-uvx--ide-mcp-setup)<br>[GitHub Source](https://github.com/allengoldon/openfda-regulatory-radar-mcp) | [**Preview White-Label RegTech PDF (`Cmd/Ctrl+P`) →**](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html)<br>[**Buy MCP Starter Kit ($29/$49)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) · [**All-Access ($99/$149)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) |
 
-Built for medical device Quality Assurance / Regulatory Affairs (QA/RA) teams, pharmaceutical compliance leads, MedTech competitive intelligence analysts, and AI regulatory agents that require structured Class I/II/III recall triage, 510(k) K-number cross-linking, `0–100` regulatory urgency scoring, and Zero-PII `FDA_REGULATORY_BRIEF.md` executive reports without web scraping or mandatory API keys.
+> **Free Browser Sandboxes, Playbook & CI Gate:** [**Free MCP Client Sandbox Tester**](https://allengoldon.github.io/mcp-client-sandbox-tester/) · [**Free MCP Config Studio**](https://allengoldon.github.io/mcp-config-studio/) · [**MCP Server SSRF & DNS-Pinning Production Guide**](https://allengoldon.github.io/guides/mcp-server-ssrf-dns-pinning-production-guide.html) · [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
 
 ---
 
@@ -43,36 +41,50 @@ Sample `FDA_REGULATORY_BRIEF.md` Triage Summary:
 
 ---
 
-## Key Capabilities
+## Quick Start: Zero-Install `uvx` & IDE MCP Setup
 
-- **100% Official US FDA OpenFDA JSON APIs (Zero Scraping, Optional API Key):**
-  - **Device Recalls:** `https://api.fda.gov/device/recall.json` (recalling firm, product description, root cause, action summary, `k_numbers`, `product_code`, `openfda.device_class`).
-  - **510(k) Premarket Clearances:** `https://api.fda.gov/device/510k.json` (`k_number`, applicant, device name, `decision_date`, clearance type, advisory committee, product code, expedited review flag).
-  - **Drug Enforcement Reports:** `https://api.fda.gov/drug/enforcement.json` (`Class I`, `Class II`, `Class III` classifications, recalling firm, NDCs, application numbers, reason for recall, distribution pattern).
-- **Automatic 510(k) K-Number Cross-Linking & Overlap Alerts:** Cross-checks K-numbers referenced by medical device recalls against `device/510k.json` and flags 510(k) clearances whose `k_number` or `product_code` overlaps with active recalls.
-- **0–100 Regulatory Urgency & Relevance Scoring:** Computes `regulatory_urgency_score` (`0–100`, tiered `critical >= 80`, `high >= 60`, `medium >= 40`, `low < 40`), `relevance_match_score` (`0–100`), and combined `priority_score`.
-- **Executive Markdown Brief (`FDA_REGULATORY_BRIEF.md`):** Generates a structured brief alongside the Apify Dataset and `OUTPUT` JSON report.
-- **Zero-PII Compliance by Design:** Explicitly drops `additional_info_contact`, `contact`, street addresses (`address_1`, `address_2`), and postal/ZIP codes; scrubs emails, phone numbers, and honorific personal names from free-text fields; and redacts any `api_key` query parameters from error logs.
-- **SSRF-Hardened Networking:** Enforces allowlisted HTTPS port `443` (`api.fda.gov` only), blocks private/loopback/CGNAT/link-local/IMDS IPs and obfuscated IP literals, validates redirect hops, and enforces bounded response decompression (`10 MiB`).
-- **Exact Micro-USD PPE Ledger:** Supports Apify Pay-Per-Event (PPE) billing with `math.isfinite()` protection for Unlimited platform budgets and graceful soft-stopping under finite caps.
+No third-party dependencies required for local CLI or MCP mode (Python 3.9+ standard library only).
 
----
-
-## Quick Start (`uvx` Zero-Install MCP & CLI)
-
-Run directly as a stdio MCP server with **`uvx`** (no manual cloning required):
+### 1. Run Immediately via `uvx` (Zero Clone)
 
 ```bash
-uvx --from git+https://github.com/allengoldon/openfda-regulatory-radar-mcp openfda-regulatory-radar-mcp --mcp
+# Triage recent Class I & II infusion pump recalls + 510(k) clearances via uvx
+uvx --from git+https://github.com/allengoldon/openfda-regulatory-radar-mcp \
+  openfda-regulatory-radar-mcp \
+  --query "infusion pump" \
+  --recall-classes "Class I,Class II" \
+  --format markdown
+
+# Local CLI run filtering by manufacturer and exporting FDA_REGULATORY_BRIEF.md
+python3 -B -m src.main \
+  --firm "Medtronic" \
+  --sources "device_recall,device_510k" \
+  --lookback-days 180 \
+  --format markdown \
+  --output-json ./out/fda_signals.json \
+  --output-md ./out/FDA_REGULATORY_BRIEF.md
 ```
 
-Or run locally from source (Python 3.9+ standard library only, zero external runtime dependencies):
+### 2. VS Code (`.vscode/mcp.json`)
 
-```bash
-python3 -B -m src.main --mcp
+```json
+{
+  "servers": {
+    "openfda-regulatory-radar": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/allengoldon/openfda-regulatory-radar-mcp",
+        "openfda-regulatory-radar-mcp",
+        "--mcp"
+      ]
+    }
+  }
+}
 ```
 
-### Claude Desktop / Cursor / Windsurf MCP Config (`uvx`)
+### 3. Claude Desktop / Cursor / Windsurf (`mcp.json`)
 
 ```json
 {
@@ -90,35 +102,38 @@ python3 -B -m src.main --mcp
 }
 ```
 
-### Exposed MCP Tools & Resources
+### 4. Hosted Cloud MCP (24×7 Zero-Maintenance)
 
-- **`search_fda_regulatory_signals`**: Queries `device/recall.json`, `device/510k.json`, and `drug/enforcement.json` by recall class (`Class I`/`II`/`III`), firm, product description, K-number, product code, and lookback window.
-- **`lookup_510k_clearance`**: Inspects Zero-PII 510(k) clearance details for a specific `k_number` and checks for linked device recalls.
-- **`get_fda_regulatory_brief`**: Generates `FDA_REGULATORY_BRIEF.md` executive Markdown brief.
-- **`list_openfda_sources`**: Returns official OpenFDA endpoints, compliance policies, and DevPulse Labs ecosystem links.
-- **Resources:** `openfda-radar://sources` and `openfda-radar://pricing`.
+- **One-Click Cloud MCP:** [`https://mcp.apify.com/?actors=devpulse_labs/openfda-regulatory-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/openfda-regulatory-radar-mcp)
+- **Apify Store Actor:** [`https://apify.com/devpulse_labs/openfda-regulatory-radar-mcp`](https://apify.com/devpulse_labs/openfda-regulatory-radar-mcp)
 
 ---
 
-## Standalone CLI Usage
+## Free CLI/MCP vs. Commercial Production Kits ($29–$49 / $99–$149 Bundle)
 
-```bash
-# Search recent Class I & II recalls + 510(k) clearances for infusion pumps (JSON)
-python3 -B -m src.main --query "infusion pump" --recall-classes "Class I,Class II" --lookback-days 90 --max-output-items 15
-
-# Filter by manufacturer and generate FDA_REGULATORY_BRIEF.md
-python3 -B -m src.main \
-  --firm "Medtronic" \
-  --sources "device_recall,device_510k" \
-  --lookback-days 180 \
-  --format markdown \
-  --output-json ./out/fda_signals.json \
-  --output-md ./out/FDA_REGULATORY_BRIEF.md
-```
+| Capability | Free Open-Source CLI & MCP (MIT) | [MCP Production Starter Kit ($29 Starter / $49 Pro)](https://havsoul.gumroad.com/l/mcp-production-starter-kit) | [DevPulse All-Access Bundle ($99 Solo / $149 Team)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) |
+| --- | :---: | :---: | :---: |
+| Live OpenFDA device recalls, 510(k) cross-links & drug enforcement JSON + MD | ✅ | ✅ | ✅ |
+| `uvx` Stdio MCP Server + Apify Cloud MCP integration | ✅ | ✅ | ✅ |
+| **5 Hardened Python & TypeScript MCP Server Templates (DNS-Pinned SSRF + PPE Guards)** | — | ✅ | ✅ |
+| **White-label Print/PDF Compliance Dossiers & US Regulatory Intelligence Kit** ([Live Preview](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html)) | — | — | ✅ |
+| **All 10+ RegTech, DevSecOps, AI FinOps, GEO/SEO & MCP Starter Kits (Save 60%+)** | — | — | ✅ |
+| **Pricing Model** | Free (MIT) / Pay-Per-Event on Apify | **One-time purchase (Commercial source license)** | **One-time purchase (All future v1.x updates)** |
 
 ---
 
-## Pay-Per-Event (PPE) Pricing
+## Key Capabilities
+
+- **100% Official US FDA OpenFDA JSON APIs (Zero Scraping, Optional API Key):**
+  - **Device Recalls:** `https://api.fda.gov/device/recall.json` (firm, product description, root cause, `k_numbers`, `product_code`, `openfda.device_class`).
+  - **510(k) Premarket Clearances:** `https://api.fda.gov/device/510k.json` (`k_number`, applicant, device name, `decision_date`, advisory committee, product code).
+  - **Drug Enforcement Reports:** `https://api.fda.gov/drug/enforcement.json` (`Class I`/`II`/`III`, recalling firm, NDCs, reason for recall).
+- **Automatic 510(k) K-Number Cross-Linking & `0–100` Urgency Scoring:** Cross-checks recalled K-numbers against `device/510k.json`, flags active recall overlaps, and scores `regulatory_urgency_score` (`critical >= 80`, `high >= 60`, `medium >= 40`).
+- **Zero-PII & SSRF-Hardened Networking:** Drops contact names, street addresses, and ZIP codes; redacts `api_key` parameters from errors; enforces allowlisted HTTPS port `443` (`api.fda.gov` only) with `10 MiB` bounded decompression.
+
+---
+
+## Pay-Per-Event (PPE) Pricing & Input Parameters
 
 | Event Name | Description | Unit Price (USD) |
 | --- | --- | ---: |
@@ -127,31 +142,22 @@ python3 -B -m src.main \
 | `regulatory-510k-crosslink` | Charged per recalled device K-number cross-linked against `device/510k.json` | `$0.005` |
 | `regulatory-signal-emitted` | Charged per deduplicated, scored, Zero-PII signal emitted | `$0.003` |
 
-Example run (3 endpoint queries + 2 510(k) cross-links + 20 signals emitted): `$0.005 + 3 × $0.010 + 2 × $0.005 + 20 × $0.003 = $0.105`.
-
----
-
-## Input Parameters
+Example run (3 endpoint queries + 2 510(k) cross-links + 20 signals): `$0.005 + 3 × $0.010 + 2 × $0.005 + 20 × $0.003 = $0.105`.
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
-| `query` | string | `""` | Free-text query across product descriptions, device names, recall reasons, and firms. |
-| `keywords` | stringList | `[]` | Additional OR-matched product/regulatory keywords. |
-| `firm` / `firms` | string / stringList | `""` / `[]` | Filter by recalling firm or 510(k) applicant name. |
-| `productDescription` | string | `""` | Targeted product description or 510(k) device name filter. |
-| `productCodes` | stringList | `[]` | Optional 3-letter FDA product codes (e.g., `BTM`, `FRN`). |
-| `kNumbers` | stringList | `[]` | Optional 510(k) K-numbers (e.g., `K243861`). |
+| `query` / `keywords` | string / stringList | `""` / `[]` | Free-text query and OR-matched regulatory keywords. |
+| `firm` / `productCodes` / `kNumbers` | string / stringList | `""` / `[]` | Manufacturer, 3-letter FDA product codes, or 510(k) K-numbers. |
 | `sources` | stringList | `["device_recall", "device_510k", "drug_enforcement"]` | OpenFDA endpoints to query. |
-| `recallClasses` | stringList | `[]` | Filter recalls by `Class I`, `Class II`, `Class III`. |
-| `recallStatuses` | stringList | `[]` | Filter recalls by status (`Ongoing`, `Open`, `Terminated`, `Completed`). |
-| `lookbackDays` | integer | `90` | Recent notification window in days (`0` disables date filter). |
-| `crosslink510k` | boolean | `true` | Cross-check recalled device K-numbers against `device/510k.json`. |
-| `max510kCrosslinks` | integer | `5` | Max K-number cross-link lookups (`0–20`). |
-| `maxPagesPerSource` | integer | `2` | Max paginated API pages per endpoint (`1–5`). |
-| `pageSize` | integer | `25` | Records per API page (`5–100`). |
-| `maxOutputItems` | integer | `30` | Maximum ranked signals emitted (`1–200`). |
-| `openfdaApiKey` | secret string | _(unset)_ | Optional OpenFDA API key (`isSecret: true`, no default). |
-| `maxBudgetCents` | integer | `0` | Optional soft budget cap in USD cents (`0` inherits platform limits). |
+| `recallClasses` / `lookbackDays` | stringList / integer | `[]` / `90` | `Class I`/`II`/`III` filter and notification window in days. |
+| `crosslink510k` / `maxOutputItems` | boolean / integer | `true` / `30` | Toggle 510(k) cross-linking and cap ranked records (`1–200`). |
+| `openfdaApiKey` / `maxBudgetCents` | secret / integer | _(unset)_ / `0` | Optional OpenFDA API key (`isSecret: true`) and soft budget cap. |
+
+### Exposed MCP Tools & Resources
+
+- **Tools:** `search_fda_regulatory_signals`, `lookup_510k_clearance`, `get_fda_regulatory_brief`, `list_openfda_sources`
+- **Resources:** `openfda-radar://sources`, `openfda-radar://pricing`
+- **Output Artifacts:** Apify Dataset (`items`), Key-Value Store `OUTPUT`, Key-Value Store `FDA_REGULATORY_BRIEF.md`.
 
 ---
 
@@ -165,7 +171,7 @@ python3 -B -m unittest discover -s tests -p "test_*.py" -v
 
 ## Upgrade to Production Automation, White-Label Packs & 24×7 Hosted MCP
 
-- **Vertical Toolkit:** [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript MCP server templates (`stdio` + Streamable HTTP) with SSRF allowlisting, Zero-PII scrubbing, and PPE budget circuit breakers.
-- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock the [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
-- **Automated GitHub CI/CD PR Blocking Gate:** Enforce OpenAPI diffs, security headers, `llms.txt`, and SSRF checks on every PR with [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate).
+- **Vertical Toolkit:** [**MCP Production Starter Kit ($29 Starter / $49 Pro)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript MCP server templates (`stdio` + Streamable HTTP) with DNS-pinned SSRF defense, Zero-PII scrubbing, and PPE budget circuit breakers. Also see [**US Regulatory Intelligence Kit ($49/$99)**](https://havsoul.gumroad.com/l/us-regulatory-sec-federal-register-pack) ([**White-Label PDF Preview**](https://allengoldon.github.io/previews/us-regulatory-sec-federal-register-dossier.html) — `Cmd/Ctrl+P`).
+- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
+- **Automated GitHub CI/CD PR Blocking Gate:** Install [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate) ([Source](https://github.com/allengoldon/devpulse-ai-ready-pr-gate)).
 - **24×7 Hosted Cloud MCP & Apify Store:** Run zero-config scheduled jobs on [Apify Store (`devpulse_labs/openfda-regulatory-radar-mcp`)](https://apify.com/devpulse_labs/openfda-regulatory-radar-mcp) or wire Claude Desktop, Cursor, and Windsurf directly to [`https://mcp.apify.com/?actors=devpulse_labs/openfda-regulatory-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/openfda-regulatory-radar-mcp) · [GitHub Source](https://github.com/allengoldon/openfda-regulatory-radar-mcp).
